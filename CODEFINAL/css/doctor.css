@@ -1,0 +1,311 @@
+/* ================= Waiting Queue Cards ================= */
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.doc-patient-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+
+.doc-patient-card:hover {
+  border-color: var(--teal-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.doc-patient-card.in-progress {
+  border-left: 4px solid var(--info-dot);
+  background: linear-gradient(90deg, #f0f9ff 0%, #ffffff 18%);
+}
+
+.doc-patient-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.doc-queue-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-border);
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.doc-queue-time span {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.doc-patient-info h2 {
+  margin: 0 0 4px;
+  font-size: 16.5px;
+  color: var(--text-strong);
+}
+
+.doc-patient-info p {
+  margin: 0 0 7px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.doc-reason {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary-border);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ================= Busy Schedule Chips ================= */
+.doc-busy-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.doc-busy-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ================= Exam Context Header ================= */
+.exam-patient-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.exam-patient-banner h1 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  color: var(--text-strong);
+}
+
+.exam-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exam-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-vitals-panel {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px 18px 4px;
+  margin-bottom: 14px;
+}
+
+.exam-vitals-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal-dark);
+  margin-bottom: 12px;
+}
+
+/* ================= Detail & Drug Picker ================= */
+.doc-detail-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin: 12px 0 18px;
+  line-height: 1.6;
+}
+
+.doc-detail-box p {
+  margin: 0 0 8px;
+}
+
+.doc-detail-box p:last-child {
+  margin-bottom: 0;
+}
+
+.doc-drug-results {
+  margin: -6px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.doc-drug-item {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-light);
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background 0.12s ease;
+}
+
+.doc-drug-item:last-child {
+  border-bottom: none;
+}
+
+.doc-drug-item:hover {
+  background: var(--primary-soft);
+}
+
+.doc-drug-item.picked {
+  background: var(--primary-avatar);
+  color: var(--primary-dark);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.rx-total-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================= Printable Prescription Area ================= */
+.doc-print-area {
+  border: 1.5px solid #cbd5e1;
+  border-top: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 24px 26px;
+  margin: 20px 0 18px;
+  background: #ffffff;
+}
+
+.doc-print-area h2 {
+  text-align: center;
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+
+.doc-print-area .data-table {
+  margin: 14px 0;
+  border: 1px solid #cbd5e1;
+}
+
+.doc-print-area .data-table th {
+  background: #f1f5f9;
+  color: #0f2942;
+}
+
+.doc-print-area .data-table th,
+.doc-print-area .data-table td {
+  border: 1px solid #cbd5e1;
+}
+
+.cls-inline-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cls-inline-row input[type="text"] {
+  min-width: 170px;
+}
+
+.doc-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .doc-patient-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .doc-patient-info {
+    align-items: flex-start;
+  }
+  .doc-queue-time {
+    min-width: 60px;
+    font-size: 13.5px;
+    padding: 8px 6px;
+  }
+  .cls-inline-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .doc-print-area {
+    padding: 16px;
+  }
+}
+
+@media print {
+  .doc-print-area {
+    border: none;
+    border-top: 3px solid var(--primary);
+    padding: 0;
+    margin: 0;
+  }
+}

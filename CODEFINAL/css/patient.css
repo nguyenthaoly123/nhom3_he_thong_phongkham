@@ -1,0 +1,641 @@
+/* ================= Booking Search Filter ================= */
+.search-box {
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr 0.95fr auto;
+  gap: 14px;
+  align-items: end;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-box .form-field {
+  margin-bottom: 0;
+}
+
+.search-submit-btn {
+  height: 40px;
+  padding: 0 22px;
+}
+
+.result-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.sort-control select {
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.sort-control select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11, 99, 184, 0.12);
+}
+
+/* ================= Doctor Listing Cards ================= */
+.doctor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doctor-card {
+  display: grid;
+  grid-template-columns: minmax(250px, 1.05fr) minmax(260px, 1.15fr) auto;
+  gap: 22px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+}
+
+.doctor-card:hover {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.doctor-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.doctor-details {
+  min-width: 0;
+}
+
+.doctor-details h2 {
+  margin: 0 0 6px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.3;
+}
+
+.doctor-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.doctor-details p {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.doctor-fee {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.doctor-fee-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.doctor-fee-value,
+.doctor-details strong {
+  color: var(--primary);
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.doctor-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+}
+
+.schedule-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.time-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.time-button {
+  border: 1px solid #cbd9ea;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--primary);
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.time-button:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.slot-empty-note {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed #cbd5e1;
+  padding: 8px 12px;
+  border-radius: 7px;
+}
+
+.doctor-cta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ================= Confirm Booking Layout ================= */
+.confirm-layout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.confirm-summary-card {
+  position: sticky;
+  top: 86px;
+}
+
+.selected-doctor-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.selected-doctor-info h2 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  color: var(--text-strong);
+}
+
+.selected-doctor-info p {
+  margin: 0 0 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.selected-doctor-info strong {
+  color: var(--primary);
+  font-size: 15.5px;
+}
+
+.appointment-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.appointment-detail span {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.appointment-detail strong {
+  color: var(--text-strong);
+  font-size: 13.5px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.appointment-detail.total-price {
+  border-bottom: none;
+  margin-top: 4px;
+  padding: 14px 16px;
+  background: var(--primary-soft);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--primary-border);
+}
+
+.appointment-detail.total-price span {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.appointment-detail.total-price strong {
+  color: var(--primary);
+  font-size: 17px;
+}
+
+/* ================= Appointments Page ================= */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 280px));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-xs);
+}
+
+.summary-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--ok-bg);
+  color: var(--ok-dot);
+  border: 1px solid var(--ok-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-icon.pending {
+  background: var(--warn-bg);
+  color: var(--warn-dot);
+  border-color: var(--warn-border);
+}
+
+.summary-icon.dispatch {
+  background: var(--danger-bg);
+  color: var(--danger-dot);
+  border-color: var(--danger-border);
+}
+
+.summary-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.summary-card strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.15;
+}
+
+.summary-card span {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.appointment-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.appointment-card:hover {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-md);
+}
+
+.appointment-date {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.appointment-main-info h2 {
+  margin: 0 0 5px;
+  font-size: 16.5px;
+  color: var(--text-strong);
+}
+
+.appointment-main-info p {
+  margin: 0 0 9px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.appointment-deadline-note {
+  grid-column: 2 / -1;
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-left: 3.5px solid var(--warn-dot);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.appointment-deadline-note.danger {
+  color: var(--danger-text);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  border-left-color: var(--danger-dot);
+}
+
+/* ================= History Page & Medical Report ================= */
+.history-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 86px;
+}
+
+.history-item {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-family: inherit;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.history-item:hover {
+  border-color: var(--primary-border);
+  background: #fafdff;
+}
+
+.history-item.selected {
+  border-color: var(--primary);
+  box-shadow: inset 3.5px 0 0 var(--primary), 0 3px 12px rgba(11, 99, 184, 0.08);
+  background: #f5f9ff;
+}
+
+.history-item strong {
+  color: var(--text-strong);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-item span {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.history-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.history-detail-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-strong);
+}
+
+/* Printable / html2pdf-safe Medical Sheet */
+.medical-report {
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 28px 30px;
+  line-height: 1.6;
+}
+
+.report-heading {
+  text-align: center;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.report-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.report-brand-row svg {
+  width: 20px;
+  height: 20px;
+}
+
+.report-heading h2 {
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.report-heading h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 6px 0 6px;
+}
+
+.report-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-section {
+  margin-bottom: 20px;
+  page-break-inside: avoid;
+}
+
+.report-section h4 {
+  color: var(--primary-dark);
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0 0 9px;
+  padding: 5px 10px;
+  background: #f1f6fc;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 6px 6px 0;
+}
+
+.report-section p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+
+.report-table th,
+.report-table td {
+  border: 1px solid #cbd5e1;
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.report-table th {
+  background: #f1f5f9;
+  color: #0f2942;
+  font-weight: 700;
+}
+
+.report-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.report-table .total-row td {
+  font-weight: 700;
+  color: var(--primary-dark);
+  background: #eaf3fc;
+}
+
+.report-footer {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px dashed #cbd5e1;
+  text-align: center;
+  color: #64748b;
+  font-size: 11.5px;
+}
+
+@media (max-width: 960px) {
+  .search-box {
+    grid-template-columns: 1fr 1fr;
+  }
+  .doctor-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .doctor-cta {
+    justify-content: stretch;
+  }
+  .doctor-cta .btn-primary {
+    width: 100%;
+  }
+  .confirm-layout,
+  .history-layout {
+    grid-template-columns: 1fr;
+  }
+  .confirm-summary-card,
+  .history-list {
+    position: static;
+  }
+  .history-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .search-box {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  .appointment-card {
+    grid-template-columns: 46px minmax(0, 1fr);
+    padding: 16px;
+  }
+  .appointment-card .actions-group,
+  .appointment-deadline-note {
+    grid-column: 1 / -1;
+  }
+  .history-list {
+    grid-template-columns: 1fr;
+  }
+  .medical-report {
+    padding: 18px 16px;
+  }
+}
+
+@media print {
+  .medical-report {
+    border: none;
+    border-top: 3px solid var(--primary);
+    padding: 0;
+  }
+}

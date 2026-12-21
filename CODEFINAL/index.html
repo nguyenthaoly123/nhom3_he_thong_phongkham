@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phòng khám An Tâm - Đăng nhập</title>
+    <meta name="theme-color" content="#0b63b8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body class="page-auth">
+    <div class="auth-page">
+      <div class="auth-shell">
+        <aside class="auth-brand-panel" aria-label="Thông tin hệ thống">
+          <div class="auth-brand-top">
+            <div class="auth-brand-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+                <rect x="3" y="3" width="18" height="18" rx="4" stroke-width="1.6" opacity="0.6"/>
+              </svg>
+            </div>
+            <h1>Phòng khám An Tâm</h1>
+            <p>
+              Hệ thống đặt lịch khám trực tuyến, theo dõi hồ sơ bệnh án và điều phối lịch làm việc nội bộ.
+            </p>
+          </div>
+
+          <div class="auth-role-list">
+            <div class="auth-role-item">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Cổng Bệnh nhân</strong>
+                <span>Tìm bác sĩ, đặt lịch khám và xem lịch sử khám</span>
+              </div>
+            </div>
+
+            <div class="auth-role-item">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Cổng Bác sĩ</strong>
+                <span>Lịch biểu, báo bận, thăm khám và kê đơn thuốc</span>
+              </div>
+            </div>
+
+            <div class="auth-role-item">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Cổng Quản trị</strong>
+                <span>Điều phối lịch hẹn, danh mục và phân quyền</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="auth-wrapper">
+          <div id="auth-card" class="auth-card"></div>
+
+          <div class="demo-panel">
+            <div class="demo-panel-header">
+              <span>Tài khoản mẫu (bấm để điền nhanh)</span>
+              <button type="button" id="btn-reset-demo" class="btn-ghost btn-sm">Khôi phục dữ liệu mẫu</button>
+            </div>
+            <div id="demo-accounts-grid" class="demo-grid"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="modal-root" class="modal-overlay hidden"></div>
+    <div id="toast-root" class="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
