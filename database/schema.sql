@@ -1,0 +1,101 @@
+-- Phòng khám An Tâm - tạo cơ sở dữ liệu (Microsoft SQL Server)
+-- Chạy file này MỘT lần, trước 02_du_lieu_mau.sql
+
+IF DB_ID(N'PhongKhamAnTam') IS NULL
+    CREATE DATABASE PhongKhamAnTam;
+GO
+USE PhongKhamAnTam;
+GO
+
+CREATE TABLE QUAN_TRI_VIEN (
+    MaQTV   VARCHAR(10)   NOT NULL PRIMARY KEY,
+    HoTen   NVARCHAR(100) NOT NULL,
+    Email   VARCHAR(100)  NOT NULL UNIQUE,
+    VaiTro  NVARCHAR(30)  NOT NULL CHECK (VaiTro IN (N'Quản trị viên', N'Nhân viên'))
+);
+
+CREATE TABLE CHUYEN_KHOA (
+    MaCK    VARCHAR(10)   NOT NULL PRIMARY KEY,
+    MaQTV   VARCHAR(10)   NOT NULL REFERENCES QUAN_TRI_VIEN(MaQTV),
+    TenCK   NVARCHAR(100) NOT NULL UNIQUE,
+    MoTa    NVARCHAR(255) NULL
+);
+
+CREATE TABLE BAC_SI (
+    MaBS    VARCHAR(10)   NOT NULL PRIMARY KEY,
+    MaCK    VARCHAR(10)   NOT NULL REFERENCES CHUYEN_KHOA(MaCK),
+    HoTen   NVARCHAR(100) NOT NULL,
+    HocVi   NVARCHAR(100) NULL,
+    GiaKham DECIMAL(12,0) NOT NULL CHECK (GiaKham >= 0)
+);
+
+CREATE TABLE LICH_LAM_VIEC (
+    MaLich    VARCHAR(10) NOT NULL PRIMARY KEY,
+    MaBS      VARCHAR(10) NOT NULL REFERENCES BAC_SI(MaBS),
+    NgayTruc  DATE        NOT NULL,
+    CaTruc    VARCHAR(20) NOT NULL,
+    PhongKham VARCHAR(10) NOT NULL
+);
+
+CREATE TABLE BENH_NHAN (
+    MaBN        VARCHAR(10)   NOT NULL PRIMARY KEY,
+    HoTen       NVARCHAR(100) NOT NULL,
+    SoDienThoai VARCHAR(10)   NOT NULL UNIQUE
+        CHECK (SoDienThoai LIKE '0[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'),
+    Email       VARCHAR(100)  NOT NULL UNIQUE
+);
+
+CREATE TABLE CA_KHAM (
+    MaCaKham  VARCHAR(10)   NOT NULL PRIMARY KEY,
+    MaBN      VARCHAR(10)   NOT NULL REFERENCES BENH_NHAN(MaBN),
+    MaBS      VARCHAR(10)   NOT NULL REFERENCES BAC_SI(MaBS),
+    NgayKham  DATE          NOT NULL,
+    GioKham   TIME          NOT NULL,
+    TrangThai VARCHAR(20)   NOT NULL DEFAULT 'ChoXacNhan'
+        CHECK (TrangThai IN ('ChoXacNhan','DaXacNhan','DangKham','HoanThanh','CanDieuPhoi','DaHuy')),
+    LyDoHuy   NVARCHAR(255) NULL
+);
+
+CREATE TABLE BENH_AN (
+    MaBenhAn   VARCHAR(10)   NOT NULL PRIMARY KEY,
+    MaCaKham   VARCHAR(10)   NOT NULL UNIQUE REFERENCES CA_KHAM(MaCaKham),
+    TrieuChung NVARCHAR(500) NOT NULL,
+    SinhHieu   NVARCHAR(150) NULL,
+    ChanDoan   NVARCHAR(255) NULL,
+    LoiDan     NVARCHAR(500) NULL
+);
+
+CREATE TABLE CHI_DINH_CLS (
+    MaChiDinh BIGINT        NOT NULL PRIMARY KEY,
+    MaBenhAn  VARCHAR(10)   NOT NULL REFERENCES BENH_AN(MaBenhAn),
+    TenDichVu NVARCHAR(100) NOT NULL,
+    KetQua    NVARCHAR(500) NULL,
+    TrangThai VARCHAR(20)   NOT NULL DEFAULT 'ChoKetQua'
+        CHECK (TrangThai IN ('ChoKetQua','DaHoanThanh')),
+    DonGia    DECIMAL(12,0) NOT NULL CHECK (DonGia >= 0)
+);
+
+CREATE TABLE DON_THUOC (
+    MaDonThuoc VARCHAR(10)   NOT NULL PRIMARY KEY,
+    MaBenhAn   VARCHAR(10)   NOT NULL REFERENCES BENH_AN(MaBenhAn),
+    NgayKe     DATE          NOT NULL,
+    GhiChu     NVARCHAR(255) NULL
+);
+
+CREATE TABLE THUOC (
+    MaThuoc   VARCHAR(10)   NOT NULL PRIMARY KEY,
+    MaQTV     VARCHAR(10)   NOT NULL REFERENCES QUAN_TRI_VIEN(MaQTV),
+    TenThuoc  NVARCHAR(100) NOT NULL UNIQUE,
+    DonViTinh NVARCHAR(30)  NOT NULL,
+    TonKho    INT           NOT NULL CHECK (TonKho >= 0)
+);
+
+CREATE TABLE CT_DON_THUOC (
+    MaDonThuoc VARCHAR(10)   NOT NULL REFERENCES DON_THUOC(MaDonThuoc),
+    MaThuoc    VARCHAR(10)   NOT NULL REFERENCES THUOC(MaThuoc),
+    SoLuong    INT           NOT NULL CHECK (SoLuong > 0),
+    LieuDung   NVARCHAR(100) NOT NULL,
+    CachDung   NVARCHAR(255) NULL,
+    PRIMARY KEY (MaDonThuoc, MaThuoc)
+);
+GO
