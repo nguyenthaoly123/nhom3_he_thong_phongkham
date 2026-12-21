@@ -1,4 +1,3 @@
--- Dữ liệu mẫu (lấy từ CODEFINAL/js/data.js). Chạy MỘT lần, sau 01_schema.sql
 USE PhongKhamAnTam;
 GO
 SET XACT_ABORT ON;
